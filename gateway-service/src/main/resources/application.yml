@@ -1,0 +1,127 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    kubernetes:
+      discovery:
+        enabled: ${KUBERNETES_DISCOVERY_ENABLED:false}
+    gateway:
+      routes:
+        # ── Admin Reset Routes (specific paths first) ───────────
+        # nginx의 RewritePath: /api/v1/admin/reset/{service} → /api/v1/admin/reset
+        - id: admin-reset-member
+          uri: http://member-service:8081
+          predicates:
+            - Path=/api/v1/admin/reset/member
+          filters:
+            - RewritePath=/api/v1/admin/reset/member, /api/v1/admin/reset
+
+        - id: admin-reset-product
+          uri: http://product-service:8082
+          predicates:
+            - Path=/api/v1/admin/reset/product
+          filters:
+            - RewritePath=/api/v1/admin/reset/product, /api/v1/admin/reset
+
+        - id: admin-reset-order
+          uri: http://order-service:8083
+          predicates:
+            - Path=/api/v1/admin/reset/order
+          filters:
+            - RewritePath=/api/v1/admin/reset/order, /api/v1/admin/reset
+
+        - id: admin-reset-payment
+          uri: http://payment-service:8084
+          predicates:
+            - Path=/api/v1/admin/reset/payment
+          filters:
+            - RewritePath=/api/v1/admin/reset/payment, /api/v1/admin/reset
+
+        - id: admin-reset-shipping
+          uri: http://shipping-service:8085
+          predicates:
+            - Path=/api/v1/admin/reset/shipping
+          filters:
+            - RewritePath=/api/v1/admin/reset/shipping, /api/v1/admin/reset
+
+        # ── API Routes ──────────────────────────────────────────
+        - id: member-api
+          uri: http://member-service:8081
+          predicates:
+            - Path=/api/v1/members,/api/v1/members/**
+
+        - id: product-api
+          uri: http://product-service:8082
+          predicates:
+            - Path=/api/v1/products,/api/v1/products/**
+
+        - id: order-api
+          uri: http://order-service:8083
+          predicates:
+            - Path=/api/v1/orders,/api/v1/orders/**
+
+        - id: payment-api
+          uri: http://payment-service:8084
+          predicates:
+            - Path=/api/v1/payments,/api/v1/payments/**
+
+        - id: shipping-api
+          uri: http://shipping-service:8085
+          predicates:
+            - Path=/api/v1/shipments,/api/v1/shipments/**
+
+        # ── Static Content (catch-all) ──────────────────────────
+        # member-service가 SPA(index.html)를 서빙하므로 마지막에 배치
+        - id: member-static
+          uri: http://member-service:8081
+          predicates:
+            - Path=/**
+
+apidocs:
+  discovery:
+    mode: ${APIDOCS_DISCOVERY_MODE:static}
+    service-name-pattern: ${APIDOCS_SERVICE_NAME_PATTERN:.*-service}
+    excluded-services:
+      - gateway-service
+    kubernetes:
+      display-name-label: apidocs-display-name
+      required-labels: {}
+    static-services:
+      - name: member-service
+        url: http://member-service:8081
+        display-name: member-service - Membership
+      - name: product-service
+        url: http://product-service:8082
+        display-name: product-service - Catalog
+      - name: order-service
+        url: http://order-service:8083
+        display-name: order-service - Ordering
+      - name: payment-service
+        url: http://payment-service:8084
+        display-name: payment-service - Payments
+      - name: shipping-service
+        url: http://shipping-service:8085
+        display-name: shipping-service - Shipping
+
+# springdoc: Swagger UI는 gateway가 제공하고, 서비스 목록은 /swagger-config 에서 동적 계산
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    config-url: /swagger-config
+  api-docs:
+    enabled: false   # gateway 자체 api-docs는 비활성화
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}

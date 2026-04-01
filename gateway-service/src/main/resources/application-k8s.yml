@@ -1,0 +1,20 @@
+spring:
+  config:
+    activate:
+      on-profile: k8s
+  cloud:
+    kubernetes:
+      discovery:
+        enabled: true
+        metadata:
+          add-labels: true
+        service-labels:
+          apidocs-enabled: "true"
+
+apidocs:
+  discovery:
+    mode: kubernetes
+    kubernetes:
+      display-name-label: apidocs-display-name
+      required-labels:
+        apidocs-enabled: "true"
