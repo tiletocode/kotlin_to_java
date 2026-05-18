@@ -73,12 +73,13 @@ spring:
           predicates:
             - Path=/api/v1/shipments,/api/v1/shipments/**
 
-        # ── Static Content (catch-all) ──────────────────────────
-        # member-service가 SPA(index.html)를 서빙하므로 마지막에 배치
+        # ── Static Content ───────────────────────────────────────
+        # Swagger/APIDocs 같은 gateway 로컬 엔드포인트를 가로채지 않도록
+        # SPA 정적 진입점/리소스 경로만 member-service로 전달
         - id: member-static
           uri: http://member-service:8081
           predicates:
-            - Path=/**
+            - Path=/,/index.html,/favicon.ico,/static/**
 
 apidocs:
   discovery:

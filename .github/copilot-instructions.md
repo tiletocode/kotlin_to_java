@@ -93,7 +93,7 @@
 4. **배송 섹션** – 내 배송 목록 전체 조회, 주문별 배송 조회
 
 ### API 문서 (springdoc-openapi 자동 생성)
-- **Swagger UI 통합**: `http://localhost:8080/swagger-ui.html`
+- **Swagger UI 통합**: `http://localhost:8080/docs`
   - gateway-service에서 5개 서비스 API를 하나의 UI로 통합 제공
   - 좌상단 드롭다운으로 서비스 전환 가능
 - **동작 방식**:
