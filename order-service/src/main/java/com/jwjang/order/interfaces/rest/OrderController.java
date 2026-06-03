@@ -7,9 +7,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.Instant;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/v1/orders")
@@ -17,9 +20,12 @@ import java.util.List;
 public class OrderController {
 
     private final OrderApplicationService orderApplicationService;
+    private final com.jwjang.order.infrastructure.client.OrderTransactionClient orderTransactionClient;
 
-    public OrderController(OrderApplicationService orderApplicationService) {
+    public OrderController(OrderApplicationService orderApplicationService,
+                           com.jwjang.order.infrastructure.client.OrderTransactionClient orderTransactionClient) {
         this.orderApplicationService = orderApplicationService;
+        this.orderTransactionClient = orderTransactionClient;
     }
 
     /** 주문 생성 */
@@ -32,6 +38,31 @@ public class OrderController {
                 .toList()
         );
         return ResponseEntity.status(HttpStatus.CREATED).body(orderApplicationService.createOrder(command));
+    }
+
+    /** Netty 트랜잭션 진입점 (APM에서 URL로 식별하기 위한 래퍼 엔드포인트) */
+    @PostMapping("/netty")
+    public ResponseEntity<NettyAcceptedResponse> createOrderViaNetty(@RequestBody CreateOrderRequest request,
+                                                                      @RequestHeader(value = "X-Correlation-Id", required = false)
+                                                                      String correlationIdHeader) {
+        if (request.orderLines() == null || request.orderLines().isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "orderLines must not be empty");
+        }
+
+        String correlationId = correlationIdHeader == null || correlationIdHeader.isBlank()
+            ? UUID.randomUUID().toString()
+            : correlationIdHeader.trim();
+
+        CreateOrderCommand command = new CreateOrderCommand(
+            request.memberId(), request.shippingAddress(),
+            request.orderLines().stream()
+                .map(l -> new OrderLineRequest(l.skuId(), l.quantity()))
+                .toList()
+        );
+        orderTransactionClient.submitOrderAsync(command, correlationId);
+        return ResponseEntity.status(HttpStatus.ACCEPTED)
+            .header("X-Correlation-Id", correlationId)
+            .body(new NettyAcceptedResponse("ACCEPTED", correlationId, Instant.now().toString()));
     }
 
     /** 주문 상세 조회 */
@@ -63,4 +94,5 @@ public class OrderController {
     // --- Request DTOs ---
     record CreateOrderRequest(Long memberId, String shippingAddress, List<OrderLineRequestDto> orderLines) {}
     record OrderLineRequestDto(Long skuId, int quantity) {}
+    record NettyAcceptedResponse(String status, String correlationId, String acceptedAt) {}
 }

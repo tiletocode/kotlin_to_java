@@ -1,0 +1,200 @@
+order-service-1  | 2026-05-20T08:11:45.888Z  INFO 1 --- [order-service] [ionShutdownHook] o.apache.camel.impl.DefaultCamelContext  : Apache Camel 2.25.4 (CamelContext: camel-1) uptime 12 minutes
+order-service-1  | 2026-05-20T08:11:45.889Z  INFO 1 --- [order-service] [ionShutdownHook] o.apache.camel.impl.DefaultCamelContext  : Apache Camel 2.25.4 (CamelContext: camel-1) is shutdown in 0.002 seconds
+order-service-1  | 2026-05-20T08:11:45.889Z  INFO 1 --- [order-service] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+order-service-1  | 2026-05-20T08:11:45.890Z  INFO 1 --- [order-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+order-service-1  | 2026-05-20T08:11:45.892Z  INFO 1 --- [order-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+order-service-1  | 
+order-service-1  |   .   ____          _            __ _ _
+order-service-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+order-service-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+order-service-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+order-service-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+order-service-1  |  =========|_|==============|___/=/_/_/_/
+order-service-1  | 
+order-service-1  |  :: Spring Boot ::                (v3.3.4)
+order-service-1  | 
+order-service-1  | 2026-05-20T08:21:20.772Z  INFO 1 --- [order-service] [           main] c.jwjang.order.OrderServiceApplication   : Starting OrderServiceApplication v0.0.1-SNAPSHOT using Java 17.0.19 with PID 1 (/app.jar started by root in /)
+order-service-1  | 2026-05-20T08:21:20.798Z  INFO 1 --- [order-service] [           main] c.jwjang.order.OrderServiceApplication   : No active profile set, falling back to 1 default profile: "default"
+order-service-1  | 2026-05-20T08:21:29.156Z  INFO 1 --- [order-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+order-service-1  | 2026-05-20T08:21:30.018Z  INFO 1 --- [order-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 824 ms. Found 1 JPA repository interface.
+order-service-1  | 2026-05-20T08:21:31.511Z  INFO 1 --- [order-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=46df117d-8dbd-3659-93ff-83e5acc37cd4
+order-service-1  | 2026-05-20T08:21:33.185Z  WARN 1 --- [order-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+order-service-1  | 2026-05-20T08:21:33.198Z  WARN 1 --- [order-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+order-service-1  | [33m _       ____         ______
+order-service-1  | | |     / / /_  ____ /_  __/___ _____   
+order-service-1  | | | /| / / __ \/ __ `// / / __ `/ __ \ 
+order-service-1  | | |/ |/ / / / / /_/ // / / /_/ / /_/ / 
+order-service-1  | |__/|__/_/ /_/\__,_//_/  \__,_/ .___/  
+order-service-1  |                              /_/      
+order-service-1  | Realtime Observability Platform
+order-service-1  | [0m[32mWhaTap v2.2.71 20260312 PCODE(1)
+order-service-1  | Java 17.0.19 asmlib9.5 asm9
+order-service-1  | [0m/whatap/whatap.agent-2.2.71.jar
+order-service-1  | /whatap/whatap.conf
+order-service-1  | 
+order-service-1  | 2026-05-20T08:21:34.782Z  INFO 1 --- [order-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8083 (http)
+order-service-1  | 2026-05-20T08:21:34.859Z  INFO 1 --- [order-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+order-service-1  | 2026-05-20T08:21:34.859Z  INFO 1 --- [order-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+order-service-1  | 2026-05-20T08:21:35.030Z  INFO 1 --- [order-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+order-service-1  | 2026-05-20T08:21:35.033Z  INFO 1 --- [order-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 13895 ms
+order-service-1  | 2026-05-20T08:21:36.778Z  INFO 1 --- [order-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+order-service-1  | 2026-05-20T08:21:37.398Z  INFO 1 --- [order-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@70421a08
+order-service-1  | 2026-05-20T08:21:37.403Z  INFO 1 --- [order-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+order-service-1  | 2026-05-20T08:21:37.497Z  INFO 1 --- [order-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://postgres:5432/order_db (PostgreSQL 16.13)
+order-service-1  | 2026-05-20T08:21:37.795Z  INFO 1 --- [order-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.184s)
+order-service-1  | 2026-05-20T08:21:37.855Z  INFO 1 --- [order-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 2
+order-service-1  | 2026-05-20T08:21:37.864Z  INFO 1 --- [order-service] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+order-service-1  | 2026-05-20T08:21:38.320Z  INFO 1 --- [order-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+order-service-1  | 2026-05-20T08:21:38.613Z  INFO 1 --- [order-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+order-service-1  | 2026-05-20T08:21:38.812Z  INFO 1 --- [order-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+order-service-1  | -javaagent:/whatap/whatap.agent-2.2.71.jar
+order-service-1  | -Dwhatap.oname=order
+order-service-1  | 2026-05-20T08:21:40.330Z  INFO 1 --- [order-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+order-service-1  | 2026-05-20T08:21:40.589Z  WARN 1 --- [order-service] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+order-service-1  | 2026-05-20T08:21:44.217Z  INFO 1 --- [order-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+order-service-1  | 2026-05-20T08:21:44.282Z  INFO 1 --- [order-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+order-service-1  | 2026-05-20T08:21:44.826Z  INFO 1 --- [order-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Apache Camel 2.25.4 (CamelContext: camel-1) is starting
+order-service-1  | 2026-05-20T08:21:44.837Z  INFO 1 --- [order-service] [           main] o.a.c.m.ManagedManagementStrategy        : JMX is enabled
+order-service-1  | 2026-05-20T08:21:45.413Z  INFO 1 --- [order-service] [           main] o.a.c.i.converter.DefaultTypeConverter   : Type converters loaded (core: 195, classpath: 11)
+order-service-1  | 2026-05-20T08:21:45.500Z  INFO 1 --- [order-service] [           main] o.apache.camel.impl.DefaultCamelContext  : StreamCaching is not in use. If using streams then its recommended to enable stream caching. See more details at http://camel.apache.org/stream-caching.html
+order-service-1  | 2026-05-20T08:21:45.501Z  INFO 1 --- [order-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Total 0 routes, of which 0 are started
+order-service-1  | 2026-05-20T08:21:45.504Z  INFO 1 --- [order-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Apache Camel 2.25.4 (CamelContext: camel-1) started in 0.677 seconds
+order-service-1  | 2026-05-20T08:21:45.533Z  INFO 1 --- [order-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Apache Camel 2.25.4 (CamelContext: camel-2) is starting
+order-service-1  | 2026-05-20T08:21:45.537Z  INFO 1 --- [order-service] [           main] o.a.c.m.ManagedManagementStrategy        : JMX is enabled
+order-service-1  | 2026-05-20T08:21:45.565Z  INFO 1 --- [order-service] [           main] o.a.c.i.converter.DefaultTypeConverter   : Type converters loaded (core: 195, classpath: 11)
+order-service-1  | 2026-05-20T08:21:45.610Z  INFO 1 --- [order-service] [           main] o.apache.camel.impl.DefaultCamelContext  : StreamCaching is not in use. If using streams then its recommended to enable stream caching. See more details at http://camel.apache.org/stream-caching.html
+order-service-1  | 2026-05-20T08:21:45.613Z  INFO 1 --- [order-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Total 0 routes, of which 0 are started
+order-service-1  | 2026-05-20T08:21:45.620Z  INFO 1 --- [order-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Apache Camel 2.25.4 (CamelContext: camel-2) started in 0.082 seconds
+order-service-1  | 2026-05-20T08:21:47.331Z  WARN 1 --- [order-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+order-service-1  | 2026-05-20T08:21:48.303Z  INFO 1 --- [order-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Apache Camel 2.25.4 (CamelContext: camel-3) is starting
+order-service-1  | 2026-05-20T08:21:48.303Z  INFO 1 --- [order-service] [           main] o.a.c.m.ManagedManagementStrategy        : JMX is enabled
+order-service-1  | 2026-05-20T08:21:48.324Z  INFO 1 --- [order-service] [           main] o.a.c.i.converter.DefaultTypeConverter   : Type converters loaded (core: 195, classpath: 11)
+order-service-1  | 2026-05-20T08:21:48.983Z  INFO 1 --- [order-service] [           main] o.apache.camel.impl.DefaultCamelContext  : StreamCaching is not in use. If using streams then its recommended to enable stream caching. See more details at http://camel.apache.org/stream-caching.html
+order-service-1  | 2026-05-20T08:21:49.238Z  INFO 1 --- [order-service] [           main] c.n.SingleTCPNettyServerBootstrapFactory : ServerBootstrap binding to 0.0.0.0:5150
+order-service-1  | 2026-05-20T08:21:49.454Z  INFO 1 --- [order-service] [           main] o.a.c.component.netty4.NettyConsumer     : Netty consumer bound to: 0.0.0.0:5150
+order-service-1  | 2026-05-20T08:21:49.455Z  INFO 1 --- [order-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Route: order-transaction-netty-route started and consuming from: tcp://0.0.0.0:5150
+order-service-1  | 2026-05-20T08:21:49.457Z  INFO 1 --- [order-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Total 1 routes, of which 1 are started
+order-service-1  | 2026-05-20T08:21:49.458Z  INFO 1 --- [order-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Apache Camel 2.25.4 (CamelContext: camel-3) started in 1.154 seconds
+order-service-1  | 2026-05-20T08:21:51.724Z  INFO 1 --- [order-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+order-service-1  | 2026-05-20T08:21:51.781Z  WARN 1 --- [order-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+order-service-1  | 2026-05-20T08:21:51.801Z  INFO 1 --- [order-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+order-service-1  | 2026-05-20T08:21:51.967Z  INFO 1 --- [order-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8083 (http) with context path '/'
+order-service-1  | 2026-05-20T08:21:51.998Z  INFO 1 --- [order-service] [           main] o.a.k.clients.consumer.ConsumerConfig    : ConsumerConfig values: 
+order-service-1  | 	allow.auto.create.topics = true
+order-service-1  | 	auto.commit.interval.ms = 5000
+order-service-1  | 	auto.include.jmx.reporter = true
+order-service-1  | 	auto.offset.reset = earliest
+order-service-1  | 	bootstrap.servers = [kafka:29092]
+order-service-1  | 	check.crcs = true
+order-service-1  | 	client.dns.lookup = use_all_dns_ips
+order-service-1  | 	client.id = consumer-order-service-group-1
+order-service-1  | 	client.rack = 
+order-service-1  | 	connections.max.idle.ms = 540000
+order-service-1  | 	default.api.timeout.ms = 60000
+order-service-1  | 	enable.auto.commit = false
+order-service-1  | 	enable.metrics.push = true
+order-service-1  | 	exclude.internal.topics = true
+order-service-1  | 	fetch.max.bytes = 52428800
+order-service-1  | 	fetch.max.wait.ms = 500
+order-service-1  | 	fetch.min.bytes = 1
+order-service-1  | 	group.id = order-service-group
+order-service-1  | 	group.instance.id = null
+order-service-1  | 	group.protocol = classic
+order-service-1  | 	group.remote.assignor = null
+order-service-1  | 	heartbeat.interval.ms = 3000
+order-service-1  | 	interceptor.classes = []
+order-service-1  | 	internal.leave.group.on.close = true
+order-service-1  | 	internal.throw.on.fetch.stable.offset.unsupported = false
+order-service-1  | 	isolation.level = read_uncommitted
+order-service-1  | 	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+order-service-1  | 	max.partition.fetch.bytes = 1048576
+order-service-1  | 	max.poll.interval.ms = 300000
+order-service-1  | 	max.poll.records = 500
+order-service-1  | 	metadata.max.age.ms = 300000
+order-service-1  | 	metric.reporters = []
+order-service-1  | 	metrics.num.samples = 2
+order-service-1  | 	metrics.recording.level = INFO
+order-service-1  | 	metrics.sample.window.ms = 30000
+order-service-1  | 	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+order-service-1  | 	receive.buffer.bytes = 65536
+order-service-1  | 	reconnect.backoff.max.ms = 1000
+order-service-1  | 	reconnect.backoff.ms = 50
+order-service-1  | 	request.timeout.ms = 30000
+order-service-1  | 	retry.backoff.max.ms = 1000
+order-service-1  | 	retry.backoff.ms = 100
+order-service-1  | 	sasl.client.callback.handler.class = null
+order-service-1  | 	sasl.jaas.config = null
+order-service-1  | 	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+order-service-1  | 	sasl.kerberos.min.time.before.relogin = 60000
+order-service-1  | 	sasl.kerberos.service.name = null
+order-service-1  | 	sasl.kerberos.ticket.renew.jitter = 0.05
+order-service-1  | 	sasl.kerberos.ticket.renew.window.factor = 0.8
+order-service-1  | 	sasl.login.callback.handler.class = null
+order-service-1  | 	sasl.login.class = null
+order-service-1  | 	sasl.login.connect.timeout.ms = null
+order-service-1  | 	sasl.login.read.timeout.ms = null
+order-service-1  | 	sasl.login.refresh.buffer.seconds = 300
+order-service-1  | 	sasl.login.refresh.min.period.seconds = 60
+order-service-1  | 	sasl.login.refresh.window.factor = 0.8
+order-service-1  | 	sasl.login.refresh.window.jitter = 0.05
+order-service-1  | 	sasl.login.retry.backoff.max.ms = 10000
+order-service-1  | 	sasl.login.retry.backoff.ms = 100
+order-service-1  | 	sasl.mechanism = GSSAPI
+order-service-1  | 	sasl.oauthbearer.clock.skew.seconds = 30
+order-service-1  | 	sasl.oauthbearer.expected.audience = null
+order-service-1  | 	sasl.oauthbearer.expected.issuer = null
+order-service-1  | 	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+order-service-1  | 	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+order-service-1  | 	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+order-service-1  | 	sasl.oauthbearer.jwks.endpoint.url = null
+order-service-1  | 	sasl.oauthbearer.scope.claim.name = scope
+order-service-1  | 	sasl.oauthbearer.sub.claim.name = sub
+order-service-1  | 	sasl.oauthbearer.token.endpoint.url = null
+order-service-1  | 	security.protocol = PLAINTEXT
+order-service-1  | 	security.providers = null
+order-service-1  | 	send.buffer.bytes = 131072
+order-service-1  | 	session.timeout.ms = 45000
+order-service-1  | 	socket.connection.setup.timeout.max.ms = 30000
+order-service-1  | 	socket.connection.setup.timeout.ms = 10000
+order-service-1  | 	ssl.cipher.suites = null
+order-service-1  | 	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+order-service-1  | 	ssl.endpoint.identification.algorithm = https
+order-service-1  | 	ssl.engine.factory.class = null
+order-service-1  | 	ssl.key.password = null
+order-service-1  | 	ssl.keymanager.algorithm = SunX509
+order-service-1  | 	ssl.keystore.certificate.chain = null
+order-service-1  | 	ssl.keystore.key = null
+order-service-1  | 	ssl.keystore.location = null
+order-service-1  | 	ssl.keystore.password = null
+order-service-1  | 	ssl.keystore.type = JKS
+order-service-1  | 	ssl.protocol = TLSv1.3
+order-service-1  | 	ssl.provider = null
+order-service-1  | 	ssl.secure.random.implementation = null
+order-service-1  | 	ssl.trustmanager.algorithm = PKIX
+order-service-1  | 	ssl.truststore.certificates = null
+order-service-1  | 	ssl.truststore.location = null
+order-service-1  | 	ssl.truststore.password = null
+order-service-1  | 	ssl.truststore.type = JKS
+order-service-1  | 	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+order-service-1  | 
+order-service-1  | 2026-05-20T08:21:52.030Z  INFO 1 --- [order-service] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+order-service-1  | 2026-05-20T08:21:52.084Z  INFO 1 --- [order-service] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.7.1
+order-service-1  | 2026-05-20T08:21:52.084Z  INFO 1 --- [order-service] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: e2494e6ffb89f828
+order-service-1  | 2026-05-20T08:21:52.084Z  INFO 1 --- [order-service] [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1779265312083
+order-service-1  | 2026-05-20T08:21:52.087Z  INFO 1 --- [order-service] [           main] o.a.k.c.c.internals.LegacyKafkaConsumer  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Subscribed to topic(s): order.payment.completed
+order-service-1  | 2026-05-20T08:21:52.116Z  INFO 1 --- [order-service] [           main] c.jwjang.order.OrderServiceApplication   : Started OrderServiceApplication in 34.522 seconds (process running for 38.779)
+order-service-1  | 2026-05-20T08:21:52.337Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Cluster ID: T_WjCs-8SXitcxl4gICtPA
+order-service-1  | 2026-05-20T08:21:52.337Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Discovered group coordinator kafka:29092 (id: 2147483646 rack: null)
+order-service-1  | 2026-05-20T08:21:52.339Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] (Re-)joining group
+order-service-1  | 2026-05-20T08:21:52.352Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Request joining group due to: need to re-join with the given member-id: consumer-order-service-group-1-fcfc2fa4-db18-4fa7-aa48-edcf28f3e37f
+order-service-1  | 2026-05-20T08:21:52.353Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] (Re-)joining group
+order-service-1  | 2026-05-20T08:21:54.044Z  INFO 1 --- [order-service] [nio-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+order-service-1  | 2026-05-20T08:21:54.045Z  INFO 1 --- [order-service] [nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+order-service-1  | 2026-05-20T08:21:54.046Z  INFO 1 --- [order-service] [nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+order-service-1  | 2026-05-20T08:21:55.356Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Successfully joined group with generation Generation{generationId=61, memberId='consumer-order-service-group-1-fcfc2fa4-db18-4fa7-aa48-edcf28f3e37f', protocol='range'}
+order-service-1  | 2026-05-20T08:21:55.361Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Finished assignment for group at generation 61: {consumer-order-service-group-1-fcfc2fa4-db18-4fa7-aa48-edcf28f3e37f=Assignment(partitions=[order.payment.completed-0])}
+order-service-1  | 2026-05-20T08:21:55.365Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Successfully synced group in generation Generation{generationId=61, memberId='consumer-order-service-group-1-fcfc2fa4-db18-4fa7-aa48-edcf28f3e37f', protocol='range'}
+order-service-1  | 2026-05-20T08:21:55.365Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Notifying assignor about the new Assignment(partitions=[order.payment.completed-0])
+order-service-1  | 2026-05-20T08:21:55.366Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-order-service-group-1, groupId=order-service-group] Adding newly assigned partitions: order.payment.completed-0
+order-service-1  | 2026-05-20T08:21:55.371Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition order.payment.completed-0 to the committed offset FetchPosition{offset=811, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:29092 (id: 1 rack: null)], epoch=0}}
+order-service-1  | 2026-05-20T08:21:55.372Z  INFO 1 --- [order-service] [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : order-service-group: partitions assigned: [order.payment.completed-0]

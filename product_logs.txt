@@ -1,0 +1,159 @@
+product-service-1  | 
+product-service-1  |   .   ____          _            __ _ _
+product-service-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+product-service-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+product-service-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+product-service-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+product-service-1  |  =========|_|==============|___/=/_/_/_/
+product-service-1  | 
+product-service-1  |  :: Spring Boot ::                (v3.3.4)
+product-service-1  | 
+product-service-1  | 2026-05-20T07:51:09.004Z  INFO 1 --- [product-service] [           main] c.j.product.ProductServiceApplication    : Starting ProductServiceApplication v0.0.1-SNAPSHOT using Java 17.0.19 with PID 1 (/app.jar started by root in /)
+product-service-1  | 2026-05-20T07:51:09.039Z  INFO 1 --- [product-service] [           main] c.j.product.ProductServiceApplication    : No active profile set, falling back to 1 default profile: "default"
+product-service-1  | 2026-05-20T07:51:16.264Z  INFO 1 --- [product-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+product-service-1  | 2026-05-20T07:51:16.275Z  INFO 1 --- [product-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+product-service-1  | 2026-05-20T07:51:17.128Z  INFO 1 --- [product-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 820 ms. Found 2 JPA repository interfaces.
+product-service-1  | 2026-05-20T07:51:17.190Z  INFO 1 --- [product-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+product-service-1  | 2026-05-20T07:51:17.210Z  INFO 1 --- [product-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+product-service-1  | 2026-05-20T07:51:17.283Z  INFO 1 --- [product-service] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.jwjang.product.infrastructure.persistence.ProductJpaRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+product-service-1  | 2026-05-20T07:51:17.287Z  INFO 1 --- [product-service] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.jwjang.product.infrastructure.persistence.SkuJpaRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+product-service-1  | 2026-05-20T07:51:17.287Z  INFO 1 --- [product-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 31 ms. Found 0 Redis repository interfaces.
+product-service-1  | 2026-05-20T07:51:18.494Z  INFO 1 --- [product-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=88bf8fa6-6c3b-3aed-bbf0-2804fe8f3f86
+product-service-1  | 2026-05-20T07:51:20.283Z  WARN 1 --- [product-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+product-service-1  | 2026-05-20T07:51:20.293Z  WARN 1 --- [product-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+product-service-1  | 2026-05-20T07:51:21.872Z  INFO 1 --- [product-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8082 (http)
+product-service-1  | 2026-05-20T07:51:21.943Z  INFO 1 --- [product-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+product-service-1  | 2026-05-20T07:51:21.943Z  INFO 1 --- [product-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+product-service-1  | 2026-05-20T07:51:22.213Z  INFO 1 --- [product-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+product-service-1  | 2026-05-20T07:51:22.217Z  INFO 1 --- [product-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 12815 ms
+product-service-1  | [33m _       ____         ______
+product-service-1  | | |     / / /_  ____ /_  __/___ _____   
+product-service-1  | | | /| / / __ \/ __ `// / / __ `/ __ \ 
+product-service-1  | | |/ |/ / / / / /_/ // / / /_/ / /_/ / 
+product-service-1  | |__/|__/_/ /_/\__,_//_/  \__,_/ .___/  
+product-service-1  |                              /_/      
+product-service-1  | Realtime Observability Platform
+product-service-1  | [0m[32mWhaTap v2.2.71 20260312 PCODE(1)
+product-service-1  | Java 17.0.19 asmlib9.5 asm9
+product-service-1  | [0m/whatap/whatap.agent-2.2.71.jar
+product-service-1  | /whatap/whatap.conf
+product-service-1  | 
+product-service-1  | 2026-05-20T07:51:24.302Z  INFO 1 --- [product-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+product-service-1  | 2026-05-20T07:51:25.073Z  INFO 1 --- [product-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@68360fb9
+product-service-1  | 2026-05-20T07:51:25.075Z  INFO 1 --- [product-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+product-service-1  | 2026-05-20T07:51:25.314Z  INFO 1 --- [product-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://postgres:5432/product_db (PostgreSQL 16.13)
+product-service-1  | 2026-05-20T07:51:25.476Z  INFO 1 --- [product-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.107s)
+product-service-1  | 2026-05-20T07:51:25.525Z  INFO 1 --- [product-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 2
+product-service-1  | 2026-05-20T07:51:25.527Z  INFO 1 --- [product-service] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+product-service-1  | 2026-05-20T07:51:26.035Z  INFO 1 --- [product-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+product-service-1  | 2026-05-20T07:51:26.327Z  INFO 1 --- [product-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+product-service-1  | 2026-05-20T07:51:26.453Z  INFO 1 --- [product-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+product-service-1  | -javaagent:/whatap/whatap.agent-2.2.71.jar
+product-service-1  | -Dwhatap.oname=product
+product-service-1  | 2026-05-20T07:51:27.470Z  INFO 1 --- [product-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+product-service-1  | 2026-05-20T07:51:27.709Z  WARN 1 --- [product-service] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+product-service-1  | 2026-05-20T07:51:31.190Z  INFO 1 --- [product-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+product-service-1  | 2026-05-20T07:51:31.248Z  INFO 1 --- [product-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+product-service-1  | 2026-05-20T07:51:34.930Z  INFO 1 --- [product-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Apache Camel 2.25.4 (CamelContext: camel-1) is starting
+product-service-1  | 2026-05-20T07:51:34.936Z  INFO 1 --- [product-service] [           main] o.a.c.m.ManagedManagementStrategy        : JMX is enabled
+product-service-1  | 2026-05-20T07:51:35.307Z  INFO 1 --- [product-service] [           main] o.a.c.i.converter.DefaultTypeConverter   : Type converters loaded (core: 195, classpath: 11)
+product-service-1  | 2026-05-20T07:51:35.721Z  INFO 1 --- [product-service] [           main] o.apache.camel.impl.DefaultCamelContext  : StreamCaching is not in use. If using streams then its recommended to enable stream caching. See more details at http://camel.apache.org/stream-caching.html
+product-service-1  | 2026-05-20T07:51:35.913Z  INFO 1 --- [product-service] [           main] c.n.SingleTCPNettyServerBootstrapFactory : ServerBootstrap binding to 0.0.0.0:5151
+product-service-1  | 2026-05-20T07:51:36.104Z  INFO 1 --- [product-service] [           main] o.a.c.component.netty4.NettyConsumer     : Netty consumer bound to: 0.0.0.0:5151
+product-service-1  | 2026-05-20T07:51:36.104Z  INFO 1 --- [product-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Route: stock-command-netty-route started and consuming from: tcp://0.0.0.0:5151
+product-service-1  | 2026-05-20T07:51:36.104Z  INFO 1 --- [product-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Total 1 routes, of which 1 are started
+product-service-1  | 2026-05-20T07:51:36.107Z  INFO 1 --- [product-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Apache Camel 2.25.4 (CamelContext: camel-1) started in 1.178 seconds
+product-service-1  | 2026-05-20T07:51:36.393Z  WARN 1 --- [product-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+product-service-1  | 2026-05-20T07:51:39.257Z  INFO 1 --- [product-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+product-service-1  | 2026-05-20T07:51:39.345Z  WARN 1 --- [product-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+product-service-1  | 2026-05-20T07:51:39.355Z  INFO 1 --- [product-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+product-service-1  | 2026-05-20T07:51:39.515Z  INFO 1 --- [product-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8082 (http) with context path '/'
+product-service-1  | 2026-05-20T07:51:39.532Z  INFO 1 --- [product-service] [           main] c.j.product.ProductServiceApplication    : Started ProductServiceApplication in 33.686 seconds (process running for 37.718)
+product-service-1  | 2026-05-20T07:51:41.837Z  INFO 1 --- [product-service] [nio-8082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+product-service-1  | 2026-05-20T07:51:41.837Z  INFO 1 --- [product-service] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+product-service-1  | 2026-05-20T07:51:41.838Z  INFO 1 --- [product-service] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+product-service-1  | 2026-05-20T08:11:45.693Z  INFO 1 --- [product-service] [ionShutdownHook] o.apache.camel.impl.DefaultCamelContext  : Apache Camel 2.25.4 (CamelContext: camel-1) is shutting down
+product-service-1  | 2026-05-20T08:11:45.696Z  INFO 1 --- [product-service] [ionShutdownHook] o.a.camel.impl.DefaultShutdownStrategy   : Starting to graceful shutdown 1 routes (timeout 300 seconds)
+product-service-1  | 2026-05-20T08:11:45.699Z  INFO 1 --- [product-service] [ - ShutdownTask] c.n.SingleTCPNettyServerBootstrapFactory : ServerBootstrap unbinding from 0.0.0.0:5151
+product-service-1  | 2026-05-20T08:11:45.699Z  INFO 1 --- [product-service] [ - ShutdownTask] o.a.c.component.netty4.NettyConsumer     : Netty consumer unbound from: 0.0.0.0:5151
+product-service-1  | 2026-05-20T08:11:45.701Z  INFO 1 --- [product-service] [ - ShutdownTask] o.a.camel.impl.DefaultShutdownStrategy   : Route: stock-command-netty-route shutdown complete, was consuming from: tcp://0.0.0.0:5151
+product-service-1  | 2026-05-20T08:11:45.701Z  INFO 1 --- [product-service] [ionShutdownHook] o.a.camel.impl.DefaultShutdownStrategy   : Graceful shutdown of 1 routes completed in 0 seconds
+product-service-1  | 2026-05-20T08:11:45.715Z  INFO 1 --- [product-service] [ionShutdownHook] o.apache.camel.impl.DefaultCamelContext  : Apache Camel 2.25.4 (CamelContext: camel-1) uptime 20 minutes
+product-service-1  | 2026-05-20T08:11:45.716Z  INFO 1 --- [product-service] [ionShutdownHook] o.apache.camel.impl.DefaultCamelContext  : Apache Camel 2.25.4 (CamelContext: camel-1) is shutdown in 0.023 seconds
+product-service-1  | 2026-05-20T08:11:45.719Z  INFO 1 --- [product-service] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+product-service-1  | 2026-05-20T08:11:45.721Z  INFO 1 --- [product-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+product-service-1  | 2026-05-20T08:11:45.728Z  INFO 1 --- [product-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+product-service-1  | 
+product-service-1  |   .   ____          _            __ _ _
+product-service-1  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+product-service-1  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+product-service-1  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+product-service-1  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+product-service-1  |  =========|_|==============|___/=/_/_/_/
+product-service-1  | 
+product-service-1  |  :: Spring Boot ::                (v3.3.4)
+product-service-1  | 
+product-service-1  | 2026-05-20T08:21:20.093Z  INFO 1 --- [product-service] [           main] c.j.product.ProductServiceApplication    : Starting ProductServiceApplication v0.0.1-SNAPSHOT using Java 17.0.19 with PID 1 (/app.jar started by root in /)
+product-service-1  | 2026-05-20T08:21:20.123Z  INFO 1 --- [product-service] [           main] c.j.product.ProductServiceApplication    : No active profile set, falling back to 1 default profile: "default"
+product-service-1  | 2026-05-20T08:21:26.712Z  INFO 1 --- [product-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+product-service-1  | 2026-05-20T08:21:26.719Z  INFO 1 --- [product-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+product-service-1  | 2026-05-20T08:21:27.620Z  INFO 1 --- [product-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 867 ms. Found 2 JPA repository interfaces.
+product-service-1  | 2026-05-20T08:21:27.686Z  INFO 1 --- [product-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+product-service-1  | 2026-05-20T08:21:27.695Z  INFO 1 --- [product-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+product-service-1  | 2026-05-20T08:21:27.760Z  INFO 1 --- [product-service] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.jwjang.product.infrastructure.persistence.ProductJpaRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+product-service-1  | 2026-05-20T08:21:27.770Z  INFO 1 --- [product-service] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.jwjang.product.infrastructure.persistence.SkuJpaRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+product-service-1  | 2026-05-20T08:21:27.772Z  INFO 1 --- [product-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 34 ms. Found 0 Redis repository interfaces.
+product-service-1  | 2026-05-20T08:21:28.961Z  INFO 1 --- [product-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=88bf8fa6-6c3b-3aed-bbf0-2804fe8f3f86
+product-service-1  | 2026-05-20T08:21:30.625Z  WARN 1 --- [product-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+product-service-1  | 2026-05-20T08:21:30.640Z  WARN 1 --- [product-service] [           main] trationDelegate$BeanPostProcessorChecker : Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+product-service-1  | 2026-05-20T08:21:32.231Z  INFO 1 --- [product-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8082 (http)
+product-service-1  | 2026-05-20T08:21:32.301Z  INFO 1 --- [product-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+product-service-1  | 2026-05-20T08:21:32.336Z  INFO 1 --- [product-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.30]
+product-service-1  | 2026-05-20T08:21:32.512Z  INFO 1 --- [product-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+product-service-1  | 2026-05-20T08:21:32.515Z  INFO 1 --- [product-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 11956 ms
+product-service-1  | [33m _       ____         ______
+product-service-1  | | |     / / /_  ____ /_  __/___ _____   
+product-service-1  | | | /| / / __ \/ __ `// / / __ `/ __ \ 
+product-service-1  | | |/ |/ / / / / /_/ // / / /_/ / /_/ / 
+product-service-1  | |__/|__/_/ /_/\__,_//_/  \__,_/ .___/  
+product-service-1  |                              /_/      
+product-service-1  | Realtime Observability Platform
+product-service-1  | [0m[32mWhaTap v2.2.71 20260312 PCODE(1)
+product-service-1  | Java 17.0.19 asmlib9.5 asm9
+product-service-1  | [0m/whatap/whatap.agent-2.2.71.jar
+product-service-1  | /whatap/whatap.conf
+product-service-1  | 
+product-service-1  | 2026-05-20T08:21:34.943Z  INFO 1 --- [product-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+product-service-1  | 2026-05-20T08:21:35.629Z  INFO 1 --- [product-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@415262a0
+product-service-1  | 2026-05-20T08:21:35.632Z  INFO 1 --- [product-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+product-service-1  | 2026-05-20T08:21:35.885Z  INFO 1 --- [product-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://postgres:5432/product_db (PostgreSQL 16.13)
+product-service-1  | 2026-05-20T08:21:36.060Z  INFO 1 --- [product-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.111s)
+product-service-1  | 2026-05-20T08:21:36.122Z  INFO 1 --- [product-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 2
+product-service-1  | 2026-05-20T08:21:36.133Z  INFO 1 --- [product-service] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+product-service-1  | 2026-05-20T08:21:36.626Z  INFO 1 --- [product-service] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+product-service-1  | 2026-05-20T08:21:36.792Z  INFO 1 --- [product-service] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+product-service-1  | 2026-05-20T08:21:36.926Z  INFO 1 --- [product-service] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+product-service-1  | 2026-05-20T08:21:38.601Z  INFO 1 --- [product-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+product-service-1  | -javaagent:/whatap/whatap.agent-2.2.71.jar
+product-service-1  | -Dwhatap.oname=product
+product-service-1  | 2026-05-20T08:21:38.964Z  WARN 1 --- [product-service] [           main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+product-service-1  | 2026-05-20T08:21:42.625Z  INFO 1 --- [product-service] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+product-service-1  | 2026-05-20T08:21:42.822Z  INFO 1 --- [product-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+product-service-1  | 2026-05-20T08:21:46.466Z  INFO 1 --- [product-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Apache Camel 2.25.4 (CamelContext: camel-1) is starting
+product-service-1  | 2026-05-20T08:21:46.471Z  INFO 1 --- [product-service] [           main] o.a.c.m.ManagedManagementStrategy        : JMX is enabled
+product-service-1  | 2026-05-20T08:21:46.787Z  INFO 1 --- [product-service] [           main] o.a.c.i.converter.DefaultTypeConverter   : Type converters loaded (core: 195, classpath: 11)
+product-service-1  | 2026-05-20T08:21:47.125Z  INFO 1 --- [product-service] [           main] o.apache.camel.impl.DefaultCamelContext  : StreamCaching is not in use. If using streams then its recommended to enable stream caching. See more details at http://camel.apache.org/stream-caching.html
+product-service-1  | 2026-05-20T08:21:47.311Z  INFO 1 --- [product-service] [           main] c.n.SingleTCPNettyServerBootstrapFactory : ServerBootstrap binding to 0.0.0.0:5151
+product-service-1  | 2026-05-20T08:21:47.497Z  INFO 1 --- [product-service] [           main] o.a.c.component.netty4.NettyConsumer     : Netty consumer bound to: 0.0.0.0:5151
+product-service-1  | 2026-05-20T08:21:47.499Z  INFO 1 --- [product-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Route: stock-command-netty-route started and consuming from: tcp://0.0.0.0:5151
+product-service-1  | 2026-05-20T08:21:47.499Z  INFO 1 --- [product-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Total 1 routes, of which 1 are started
+product-service-1  | 2026-05-20T08:21:47.505Z  INFO 1 --- [product-service] [           main] o.apache.camel.impl.DefaultCamelContext  : Apache Camel 2.25.4 (CamelContext: camel-1) started in 1.037 seconds
+product-service-1  | 2026-05-20T08:21:47.890Z  WARN 1 --- [product-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+product-service-1  | 2026-05-20T08:21:51.442Z  INFO 1 --- [product-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+product-service-1  | 2026-05-20T08:21:51.549Z  WARN 1 --- [product-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+product-service-1  | 2026-05-20T08:21:51.555Z  INFO 1 --- [product-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+product-service-1  | 2026-05-20T08:21:51.681Z  INFO 1 --- [product-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8082 (http) with context path '/'
+product-service-1  | 2026-05-20T08:21:51.729Z  INFO 1 --- [product-service] [           main] c.j.product.ProductServiceApplication    : Started ProductServiceApplication in 34.598 seconds (process running for 38.426)
+product-service-1  | 2026-05-20T08:21:53.651Z  INFO 1 --- [product-service] [nio-8082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+product-service-1  | 2026-05-20T08:21:53.651Z  INFO 1 --- [product-service] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+product-service-1  | 2026-05-20T08:21:53.652Z  INFO 1 --- [product-service] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms

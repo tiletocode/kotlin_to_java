@@ -47,6 +47,17 @@ eureka:
 service:
   product:
     url: ${PRODUCT_SERVICE_URL:http://product-service}
+    netty:
+      host: ${PRODUCT_STOCK_NETTY_HOST:product-service}
+      port: ${PRODUCT_STOCK_NETTY_PORT:5151}
+      timeout-ms: ${PRODUCT_STOCK_NETTY_TIMEOUT_MS:3000}
+  order:
+    netty:
+      host: ${ORDER_TRANSACTION_NETTY_HOST:localhost}
+      port: ${ORDER_TRANSACTION_NETTY_PORT:5150}
+      timeout-ms: ${ORDER_TRANSACTION_NETTY_TIMEOUT_MS:3000}
+    test:
+      order-create-db-delay-seconds: ${ORDER_CREATE_DB_DELAY_SECONDS:0}
 
 management:
   endpoints:

@@ -73,14 +73,6 @@ spring:
           predicates:
             - Path=/api/v1/shipments,/api/v1/shipments/**
 
-        # ── Static Content ───────────────────────────────────────
-        # Swagger/APIDocs 같은 gateway 로컬 엔드포인트를 가로채지 않도록
-        # SPA 정적 진입점/리소스 경로만 member-service로 전달
-        - id: member-static
-          uri: http://member-service:8081
-          predicates:
-            - Path=/,/index.html,/favicon.ico,/static/**
-
 apidocs:
   discovery:
     mode: ${APIDOCS_DISCOVERY_MODE:static}

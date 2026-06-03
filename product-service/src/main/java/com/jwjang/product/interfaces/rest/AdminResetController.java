@@ -29,8 +29,8 @@ public class AdminResetController {
     public ResponseEntity<Map<String, Object>> reset() {
         long skuCount = skuJpaRepository.count();
         long productCount = productJpaRepository.count();
-        skuJpaRepository.deleteAll();
-        productJpaRepository.deleteAll();
+        skuJpaRepository.deleteAllInBatch();
+        productJpaRepository.deleteAllInBatch();
         return ResponseEntity.ok(Map.of(
             "service", "product-service",
             "deletedSkus", skuCount,

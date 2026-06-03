@@ -13,6 +13,21 @@ dependencies {
     // Cache
     implementation("org.springframework.boot:spring-boot-starter-cache")
 
+    // Camel Netty4 (테스트용 재고 명령 수신)
+    implementation("org.apache.camel:camel-core:2.25.4") {
+        exclude(group = "org.glassfish.jaxb", module = "jaxb-runtime")
+        exclude(group = "org.glassfish.jaxb", module = "jaxb-core")
+        exclude(group = "com.sun.xml.bind", module = "jaxb-impl")
+        exclude(group = "com.sun.xml.bind", module = "jaxb-core")
+    }
+    implementation("org.apache.camel:camel-netty4:2.25.4") {
+        exclude(group = "org.glassfish.jaxb", module = "jaxb-runtime")
+        exclude(group = "org.glassfish.jaxb", module = "jaxb-core")
+        exclude(group = "com.sun.xml.bind", module = "jaxb-impl")
+        exclude(group = "com.sun.xml.bind", module = "jaxb-core")
+    }
+    implementation("javax.xml.bind:jaxb-api:2.3.1")
+
     // API Docs
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.6")
 

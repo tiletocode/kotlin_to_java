@@ -8,6 +8,21 @@ dependencies {
     // Kafka (SAGA 패턴용)
     implementation("org.springframework.kafka:spring-kafka")
 
+    // Camel Netty4 (테스트용 비동기 재고 명령 전송)
+    implementation("org.apache.camel:camel-core:2.25.4") {
+        exclude(group = "org.glassfish.jaxb", module = "jaxb-runtime")
+        exclude(group = "org.glassfish.jaxb", module = "jaxb-core")
+        exclude(group = "com.sun.xml.bind", module = "jaxb-impl")
+        exclude(group = "com.sun.xml.bind", module = "jaxb-core")
+    }
+    implementation("org.apache.camel:camel-netty4:2.25.4") {
+        exclude(group = "org.glassfish.jaxb", module = "jaxb-runtime")
+        exclude(group = "org.glassfish.jaxb", module = "jaxb-core")
+        exclude(group = "com.sun.xml.bind", module = "jaxb-impl")
+        exclude(group = "com.sun.xml.bind", module = "jaxb-core")
+    }
+    implementation("javax.xml.bind:jaxb-api:2.3.1")
+
     // DB
     runtimeOnly("org.postgresql:postgresql")
     implementation("org.flywaydb:flyway-core")

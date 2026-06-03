@@ -50,6 +50,11 @@ management:
     tags:
       application: ${spring.application.name}
 
+service:
+  stock:
+    netty:
+      port: ${PRODUCT_STOCK_NETTY_PORT:5151}
+
 springdoc:
   api-docs:
     path: /v3/api-docs

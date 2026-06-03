@@ -80,11 +80,17 @@
 
 ## 프론트엔드 구현 현황
 
+### 소유/배치 원칙 (중요)
+- 이 프로젝트의 View(SPA)는 **전체 서비스 공용 UI**이며, 특정 도메인(회원/상품/주문/결제/배송)에 종속되지 않는다.
+- 현재는 운영 단순화를 위해 정적 파일을 **gateway-service에 물리적으로 배치**하며, 도메인 소유권은 특정 비즈니스 서비스(member/product/order/payment/shipping)에 있지 않다.
+- 즉, `gateway-service/src/main/resources/static/index.html` 경로는 "소스 위치"를 의미하며, 특정 도메인 전용 화면을 의미하지 않는다.
+
 ### 구조
-- **단일 파일 SPA**: `member-service/src/main/resources/static/index.html`
+- **단일 파일 SPA**: `gateway-service/src/main/resources/static/index.html`
   - Bootstrap 5 + Vanilla JS
-  - gateway-service(8080)의 catch-all 라우트(`Path=/**` → member-service:8081)를 통해 `/`로 서빙
+  - gateway-service(8080)가 로컬 정적 리소스로 `/`에서 직접 서빙
   - 로그인 후 JWT를 `localStorage`에 저장, 모든 API 요청에 `Authorization: Bearer` 헤더 사용
+  - UI는 회원/상품/주문/배송 API를 모두 호출하는 통합 콘솔 역할
 
 ### 화면 구성 (섹션별)
 1. **회원 섹션** – 회원 가입 / 로그인
@@ -147,7 +153,7 @@
 - Spring Cloud Gateway 기반, 포트 8080
 - nginx 리버스 프록시를 완전히 대체
 - 어드민 리셋 라우팅: `RewritePath` 필터로 `/api/v1/admin/reset/{service}` → `/api/v1/admin/reset` 재작성
-- 정적 콘텐츠 catch-all: `Path=/**` → member-service:8081 (SPA 서빙)
+- 정적 콘텐츠: gateway-service 로컬 정적 리소스(`/`, `/index.html`)에서 SPA 직접 서빙
 - Kubernetes 이관 시 `EUREKA_CLIENT_ENABLED=true` + `lb://서비스명` 방식으로 전환 가능
 
 ### control.sh 사용법
