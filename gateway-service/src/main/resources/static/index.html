@@ -1,6 +1,44 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>
+  (function (w, h, _a, t, a, b) {
+    w = w[a] = w[a] || {
+      config: {
+        projectAccessKey: "x606334894v80-x58dcpc32qctom-x2b2lnginpf6nd",
+        pcode: 49945,
+        sampleRate: 100,
+        sessionReplaySampleRate: 100,
+        sessionReplayMaskAllTexts: false,
+        sessionReplayMaskAllInputs: false,
+        collectUserClick: true,
+        proxyBaseUrl: "https://rum-ap-northeast-2.whatap-browser-agent.io/",
+      },
+    };
+    a = h.createElement(_a); a.async = 1; a.src = t;
+    t = h.getElementsByTagName(_a)[0]; t.parentNode.insertBefore(a, t);
+  })(window, document, 'script', 'https://repo.whatap-browser-agent.io/rum/prod/v1/whatap-browser-agent.js', 'WhatapBrowserAgent', '');
+
+  window.__WHATAP_USER_ID = localStorage.getItem('memberEmail') || '';
+
+  window.setWhatapUserID = function (userID) {
+    window.__WHATAP_USER_ID = userID || '';
+    window.WhatapBrowserAgent?.setUserID?.(window.__WHATAP_USER_ID);
+  };
+
+  (function applyWhatapUserIDWhenReady(attempt) {
+    if (!window.__WHATAP_USER_ID) return;
+    if (window.WhatapBrowserAgent?.setUserID) {
+      window.WhatapBrowserAgent.setUserID(window.__WHATAP_USER_ID);
+      return;
+    }
+    if (attempt < 20) {
+      setTimeout(function () {
+        applyWhatapUserIDWhenReady(attempt + 1);
+      }, 500);
+    }
+  })(0);
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MSA Shop</title>
@@ -217,6 +255,7 @@ function onLoginSuccess(data) {
   token = data.accessToken;
   memberId = data.memberId;
   memberEmail = data.email;
+  window.setWhatapUserID?.(memberEmail);
   localStorage.setItem('token', token);
   localStorage.setItem('memberId', memberId);
   localStorage.setItem('memberEmail', memberEmail);
@@ -228,6 +267,7 @@ function onLoginSuccess(data) {
 
 function logout() {
   token = ''; memberId = 0; memberEmail = '';
+  window.setWhatapUserID?.('anonymous');
   localStorage.clear();
   document.getElementById('nav-user').textContent = '';
   document.getElementById('btn-logout').classList.add('d-none');

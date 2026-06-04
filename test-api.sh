@@ -35,13 +35,28 @@ print(response)
 PY
 }
 
+wait_until() {
+  local max_attempts=$1
+  local sleep_seconds=$2
+  shift 2
+  local attempt=1
+  while true; do
+    if "$@"; then
+      return 0
+    fi
+    if [[ $attempt -ge $max_attempts ]]; then
+      return 1
+    fi
+    attempt=$((attempt + 1))
+    sleep "$sleep_seconds"
+  done
+}
+
 BASE_MEMBER="http://localhost:8081/api/v1"
 BASE_PRODUCT="http://localhost:8082/api/v1"
 BASE_ORDER="http://localhost:8083/api/v1"
 BASE_PAYMENT="http://localhost:8084/api/v1"
 BASE_SHIPPING="http://localhost:8085/api/v1"
-ORDER_NETTY_HOST="localhost"
-ORDER_NETTY_PORT=5150
 
 echo "==========================================="
 echo "  MSA 서비스 E2E 테스트"
@@ -124,13 +139,37 @@ STOCK2=$(curl_json "$BASE_PRODUCT/products/skus/$SKU_ID" \
   -H "Authorization: Bearer $TOKEN")
 echo "   재고: $(echo $STOCK2 | python3 -c "import sys,json; print(json.load(sys.stdin)['stockQuantity'])") (2개 차감 후)"
 
-# 7-1. Netty 트랜잭션 진입점으로 주문 생성
+# 7-1. Netty 주문 진입점(HTTP)으로 비동기 주문 접수
 echo ""
 echo "[7-1] Netty 주문 진입점 검증..."
-NETTY_ORDER=$(send_json_tcp "$ORDER_NETTY_HOST" "$ORDER_NETTY_PORT" "{\"memberId\":$MEMBER_ID,\"shippingAddress\":\"서울시 강남구 테헤란로 123\",\"orderLines\":[{\"skuId\":$SKU_ID,\"quantity\":1}]}")
-NETTY_ORDER_ID=$(echo "$NETTY_ORDER" | python3 -c "import sys,json; print(json.load(sys.stdin)['order']['id'])")
-NETTY_ORDER_NUMBER=$(echo "$NETTY_ORDER" | python3 -c "import sys,json; print(json.load(sys.stdin)['order']['orderNumber'])")
-NETTY_ORDER_STATUS=$(echo "$NETTY_ORDER" | python3 -c "import sys,json; print(json.load(sys.stdin)['order']['status'])")
+CORRELATION_ID="corr-e2e-$(date +%s)"
+NETTY_ACCEPTED=$(curl_json -X POST "$BASE_ORDER/orders/netty" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "X-Correlation-Id: $CORRELATION_ID" \
+  -d "{\"memberId\":$MEMBER_ID,\"shippingAddress\":\"서울시 강남구 테헤란로 123\",\"orderLines\":[{\"skuId\":$SKU_ID,\"quantity\":1}]}")
+NETTY_ACCEPT_STATUS=$(echo "$NETTY_ACCEPTED" | python3 -c "import sys,json; print(json.load(sys.stdin)['status'])")
+NETTY_ACCEPT_CORR=$(echo "$NETTY_ACCEPTED" | python3 -c "import sys,json; print(json.load(sys.stdin)['correlationId'])")
+echo "   acceptedStatus: $NETTY_ACCEPT_STATUS"
+echo "   acceptedCorrelationId: $NETTY_ACCEPT_CORR"
+
+LATEST_ORDER_JSON=""
+fetch_latest_order() {
+  LATEST_ORDER_JSON=$(curl_json "$BASE_ORDER/orders?memberId=$MEMBER_ID&size=1&sort=id,desc" \
+    -H "Authorization: Bearer $TOKEN")
+  local latest_order_id
+  latest_order_id=$(echo "$LATEST_ORDER_JSON" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d['content'][0]['id'] if d.get('content') else 0)")
+  [[ "$latest_order_id" -gt "$ORDER_ID" ]]
+}
+
+if ! wait_until 30 1 fetch_latest_order; then
+  echo "   실패: Netty 비동기 주문 생성이 시간 내 완료되지 않았습니다."
+  exit 1
+fi
+
+NETTY_ORDER_ID=$(echo "$LATEST_ORDER_JSON" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d['content'][0]['id'])")
+NETTY_ORDER_NUMBER=$(echo "$LATEST_ORDER_JSON" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d['content'][0]['orderNumber'])")
+NETTY_ORDER_STATUS=$(echo "$LATEST_ORDER_JSON" | python3 -c "import sys,json; d=json.load(sys.stdin); print(d['content'][0]['status'])")
 echo "   nettyOrderId: $NETTY_ORDER_ID"
 echo "   nettyOrderNumber: $NETTY_ORDER_NUMBER"
 echo "   nettyStatus: $NETTY_ORDER_STATUS"

@@ -92,7 +92,7 @@ fi
 if $DO_STATUS; then
   echo ""
   echo -e "${CYAN}=== 컨테이너 상태 ===${NC}"
-  docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}" | grep -E "NAMES|servicemesh"
+  docker compose ps
   exit 0
 fi
 
