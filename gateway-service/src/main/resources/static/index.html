@@ -13,6 +13,7 @@
         sessionReplayMaskAllInputs: false,
         collectUserClick: true,
         proxyBaseUrl: "https://rum-ap-northeast-2.whatap-browser-agent.io/",
+        tracingAjaxUrls: ['/api/v1/orders'],
       },
     };
     a = h.createElement(_a); a.async = 1; a.src = t;
@@ -118,7 +119,14 @@
           <input id="p-name" class="form-control mb-2" placeholder="상품명" value="테스트 노트북" />
           <input id="p-desc" class="form-control mb-2" placeholder="설명" value="고성능 노트북" />
           <input id="p-price" class="form-control mb-2" placeholder="기본 가격" type="number" value="1200000" />
-          <input id="p-category" class="form-control mb-3" placeholder="카테고리" value="ELECTRONICS" />
+          <select id="p-category" class="form-select mb-1">
+            <option value="ELECTRONICS" selected>ELECTRONICS</option>
+            <option value="CLOTHING">CLOTHING</option>
+            <option value="FOOD">FOOD</option>
+            <option value="BOOKS">BOOKS</option>
+            <option value="ETC">ETC</option>
+          </select>
+          <div class="form-text mb-2">카테고리는 Enum 값만 허용됩니다. (예: Samsung은 카테고리가 아니라 브랜드)</div>
           <button class="btn btn-primary w-100" onclick="createProduct()">상품 등록</button>
           <pre id="p-resp" class="response-box mt-3 d-none"></pre>
         </div>
@@ -242,6 +250,7 @@ const API = {
 let token = localStorage.getItem('token') || '';
 let memberId = parseInt(localStorage.getItem('memberId') || '0');
 let memberEmail = localStorage.getItem('memberEmail') || '';
+const PRODUCT_CATEGORIES = ['ELECTRONICS', 'CLOTHING', 'FOOD', 'BOOKS', 'ETC'];
 
 // ── 초기화 ─────────────────────────────────
 window.onload = () => {
@@ -364,11 +373,17 @@ async function doRegister() {
 
 // ── 상품 ───────────────────────────────────
 async function createProduct() {
+  const category = (document.getElementById('p-category').value || '').trim().toUpperCase();
+  if (!PRODUCT_CATEGORIES.includes(category)) {
+    toast('카테고리는 ELECTRONICS, CLOTHING, FOOD, BOOKS, ETC 중 하나여야 합니다.', 'warning');
+    return;
+  }
+
   const r = await api('product', 'POST', '/api/v1/products', {
     name: document.getElementById('p-name').value,
     description: document.getElementById('p-desc').value,
     salesPrice: parseFloat(document.getElementById('p-price').value),
-    category: document.getElementById('p-category').value,
+    category,
   });
   showResp('p-resp', r.data);
   if (r.ok) { toast(`상품 등록 완료 (ID: ${r.data.id})`); document.getElementById('sku-product-id').value = r.data.id; }

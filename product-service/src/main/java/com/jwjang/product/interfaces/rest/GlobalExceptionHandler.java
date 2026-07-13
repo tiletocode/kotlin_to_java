@@ -3,6 +3,7 @@ package com.jwjang.product.interfaces.rest;
 import com.jwjang.product.domain.exception.InsufficientStockException;
 import com.jwjang.product.domain.exception.ProductNotFoundException;
 import com.jwjang.product.domain.exception.SkuNotFoundException;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -47,5 +48,15 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleIllegalArgument(IllegalArgumentException e) {
         return ResponseEntity.badRequest()
             .body(new ErrorResponse(400, "BAD_REQUEST", e.getMessage()));
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ErrorResponse> handleHttpMessageNotReadable(HttpMessageNotReadableException e) {
+        String message = "요청 본문 형식이 올바르지 않습니다.";
+        if (e.getMessage() != null && e.getMessage().contains("ProductCategory")) {
+            message = "category 값이 올바르지 않습니다. 허용값: ELECTRONICS, CLOTHING, FOOD, BOOKS, ETC";
+        }
+        return ResponseEntity.badRequest()
+            .body(new ErrorResponse(400, "BAD_REQUEST", message));
     }
 }

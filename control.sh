@@ -3,14 +3,14 @@
 # MSA 서비스 기동·중지·상태 통합 스크립트
 #
 # 사용법:
-#   ./control.sh --start   # 빌드 없이 기동 (기본, 이미지 재사용)
-#   ./control.sh --build   # Gradle 빌드 + Docker 이미지 생성만 (기동 하지 않음)
-#   ./control.sh --bst     # 빌드 + 기동 + E2E 테스트 일괄 실행
-#   ./control.sh --stop    # 전체 중지 (앱 + 인프라)
-#   ./control.sh --down    # 앱만 중지 (인프라 유지)
-
-#   ./control.sh --status  # 상태 확인
-#   ./control.sh --test    # 테스트만 실행 (서비스 기동 중일 때)
+#   ./control.sh start     # 빌드 없이 기동 (기본, 이미지 재사용)
+#   ./control.sh build     # Gradle 빌드 + Docker 이미지 생성만 (기동 하지 않음)
+#   ./control.sh bst       # 빌드 + 기동 + E2E 테스트 일괄 실행
+#   ./control.sh stop      # 전체 중지 (앱 + 인프라)
+#   ./control.sh down      # 앱만 중지 (인프라 유지)
+#
+#   ./control.sh status    # 상태 확인
+#   ./control.sh test      # 테스트만 실행 (서비스 기동 중일 때)
 # ================================================================
 set -euo pipefail
 
@@ -26,13 +26,13 @@ DO_STATUS=false
 DO_START=false
 for arg in "$@"; do
   case $arg in
-    --start)   DO_START=true ;;
-    --build)   DO_BUILD=true ;;
-    --bst)     DO_BUILD=true; DO_START=true; RUN_TEST=true ;;
-    --test)    RUN_TEST=true ;;
-    --down)    DO_DOWN=true ;;
-    --stop)    DO_STOP=true ;;
-    --status)  DO_STATUS=true ;;
+    start)     DO_START=true ;;
+    build)     DO_BUILD=true ;;
+    bst)       DO_BUILD=true; DO_START=true; RUN_TEST=true ;;
+    test)      RUN_TEST=true ;;
+    down)      DO_DOWN=true ;;
+    stop)      DO_STOP=true ;;
+    status)    DO_STATUS=true ;;
   esac
 done
 
@@ -41,13 +41,13 @@ if [[ $# -eq 0 ]]; then
   echo ""
   echo -e "\033[0;36m사용법: ./control.sh <옵션>\033[0m"
   echo ""
-  echo "  --start    빌드 없이 기동 (기본, 이미지 재사용)"
-  echo "  --build    Gradle 빌드 + Docker 이미지 생성만 (기동 하지 않음)"
-  echo "  --bst      빌드 + 기동 + E2E 테스트 일괄 실행"
-  echo "  --test     테스트만 실행 (서비스 기동 중일 때)"
-  echo "  --stop     전체 중지 (앱 + 인프라)"
-  echo "  --down     앱만 중지 (인프라 유지)"
-  echo "  --status   컨테이너 상태 확인"
+  echo "  start      빌드 없이 기동 (기본, 이미지 재사용)"
+  echo "  build      Gradle 빌드 + Docker 이미지 생성만 (기동 하지 않음)"
+  echo "  bst        빌드 + 기동 + E2E 테스트 일괄 실행"
+  echo "  test       테스트만 실행 (서비스 기동 중일 때)"
+  echo "  stop       전체 중지 (앱 + 인프라)"
+  echo "  down       앱만 중지 (인프라 유지)"
+  echo "  status     컨테이너 상태 확인"
   echo ""
   exit 0
 fi
@@ -71,7 +71,7 @@ if ! docker info &>/dev/null 2>&1; then
   exec sg docker "$0" "$@"
 fi
 
-# ── --stop: 앱 + 인프라 전체 중지 ─────────────────────────────
+# ── stop: 앱 + 인프라 전체 중지 ─────────────────────────────
 if $DO_STOP; then
   info "전체 서비스 중지 중 (앱 + 인프라)..."
   docker compose stop gateway-service member-service product-service order-service payment-service shipping-service
@@ -80,7 +80,7 @@ if $DO_STOP; then
   exit 0
 fi
 
-# ── --down: 앱만 중지 (인프라 유지) ───────────────────────────
+# ── down: 앱만 중지 (인프라 유지) ───────────────────────────
 if $DO_DOWN; then
   info "마이크로서비스 종료 중... (인프라는 유지됩니다)"
   docker compose stop gateway-service member-service product-service order-service payment-service shipping-service
@@ -88,7 +88,7 @@ if $DO_DOWN; then
   exit 0
 fi
 
-# ── --status: 상태 확인 ────────────────────────────────────────
+# ── status: 상태 확인 ────────────────────────────────────────
 if $DO_STATUS; then
   echo ""
   echo -e "${CYAN}=== 컨테이너 상태 ===${NC}"
@@ -128,9 +128,9 @@ wait_health() {
   fail "$name 헬스체크 타임아웃 — docker compose logs $name 으로 확인하세요"
 }
 
-# ── --start·--build·--bst 없이는 기동/빌드 로직 진입 불가 ───────────────
+# ── start·build·bst 없이는 기동/빌드 로직 진입 불가 ───────────────
 if ! $DO_START && ! $DO_BUILD; then
-  # --test 단독: 서비스 기동 없이 테스트만 실행
+  # test 단독: 서비스 기동 없이 테스트만 실행
   if $RUN_TEST; then
     GREEN='\033[0;32m'; CYAN='\033[0;36m'; NC='\033[0m'
     echo -e "${CYAN}▶ E2E 테스트 실행 (test-api.sh)${NC}"
@@ -194,12 +194,12 @@ if $RUN_TEST; then
   chmod +x test-api.sh
   bash test-api.sh
 else
-  echo -e "${YELLOW}💡 빌드 후 재기동:          ./control.sh --build && ./control.sh --start${NC}"
-  echo -e "${YELLOW}💡 빌드+기동+테스트 일괄:   ./control.sh --bst${NC}"
-  echo -e "${YELLOW}💡 E2E 테스트 실행:         ./control.sh --test${NC}"
-  echo -e "${YELLOW}💡 앱만 중지 (인프라 유지): ./control.sh --down${NC}"
-  echo -e "${YELLOW}💡 전체 중지 (앱+인프라):   ./control.sh --stop${NC}"
-  echo -e "${YELLOW}💡 상태 확인:               ./control.sh --status${NC}"
+  echo -e "${YELLOW}💡 빌드 후 재기동:          ./control.sh build && ./control.sh start${NC}"
+  echo -e "${YELLOW}💡 빌드+기동+테스트 일괄:   ./control.sh bst${NC}"
+  echo -e "${YELLOW}💡 E2E 테스트 실행:         ./control.sh test${NC}"
+  echo -e "${YELLOW}💡 앱만 중지 (인프라 유지): ./control.sh down${NC}"
+  echo -e "${YELLOW}💡 전체 중지 (앱+인프라):   ./control.sh stop${NC}"
+  echo -e "${YELLOW}💡 상태 확인:               ./control.sh status${NC}"
 fi
 
 echo ""
